@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/logsdb
+      database: logsdb
+
+collector:
+  metadata:
+    uri: mongodb://localhost:27017/metadatadb
+    database: metadatadb
+
+monitoring:
+  alert:
+    latencyMsThreshold: 500
