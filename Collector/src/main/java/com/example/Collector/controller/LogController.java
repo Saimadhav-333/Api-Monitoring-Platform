@@ -77,7 +77,4 @@ public class LogController {
         );
         return ResponseEntity.ok(response);
     }
-
-
-
 }
