@@ -1,19 +1,27 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { auth } from "./auth/auth";
 import DashboardPage from "./pages/DashboardPage";
 import LogsPage from "./pages/LogsPage";
 import AlertsPage from "./pages/AlertsPage";
 import MetricsPage from "./pages/MetricsPage";
-import Navbar from './components/Navbar'
+import LoginPage from "./pages/LoginPage";
+import Navbar from './components/Navbar';
+
+function ProtectedRoute({ children }) {
+  return auth.isAuthenticated() ? children : <Navigate to="/login" />;
+}
 
 export default function App() {
   return (
     <BrowserRouter>
-    <Navbar/>
+      {auth.isAuthenticated() && <Navbar />}
       <Routes>
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/logs" element={<LogsPage />} />
-        <Route path="/alerts" element={<AlertsPage />} />
-        <Route path="/metrics" element={<MetricsPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+        <Route path="/logs" element={<ProtectedRoute><LogsPage /></ProtectedRoute>} />
+        <Route path="/alerts" element={<ProtectedRoute><AlertsPage /></ProtectedRoute>} />
+        <Route path="/metrics" element={<ProtectedRoute><MetricsPage /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   );
